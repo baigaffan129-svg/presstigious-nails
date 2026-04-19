@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Premium customer account information",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "addresses": { "type": "array", "items": { "type": "object" } },
+        "role": { "type": "string", "enum": ["customer", "admin"] }
+      },
+      "required": ["userId", "email"]
+    },
+    "Product": {
+      "title": "Nail Product",
+      "description": "Luxury press-on nail set details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "category": { "type": "string" },
+        "stock": { "type": "integer" },
+        "rating": { "type": "number" },
+        "reviews": { "type": "array", "items": { "type": "object" } },
+        "variants": { "type": "array", "items": { "type": "string" } },
+        "sku": { "type": "string" }
+      }
+    },
+    "Order": {
+      "title": "Customer Order",
+      "description": "Details of a completed purchase",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "userId": { "type": "string" },
+        "products": { "type": "array", "items": { "type": "object" } },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["confirmed", "packed", "shipped", "delivered"] },
+        "shippingAddress": { "type": "object" },
+        "paymentStatus": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Private user profiles"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Public catalog of nail products"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer order records"
+    }
+  }
+}
