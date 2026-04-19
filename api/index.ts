@@ -1,9 +1,19 @@
-import { app, connectDB } from '../server';
+import express from 'express';
+import cors from 'cors';
+import { connectDB } from '../src/lib/mongodb';
+import { app as expressApp } from '../server';
+
+const app = express();
+app.use(cors());
+app.use(express.json());
 
 export default async (req: any, res: any) => {
-  // Ensure DB connection is established before handling the request
-  await connectDB();
-  
-  // Forward the request to the Express app
-  return app(req, res);
+  try {
+    await connectDB();
+    // Use the existing app logic
+    return expressApp(req, res);
+  } catch (err: any) {
+    console.error('Vercel API Error:', err);
+    res.status(500).json({ error: err.message });
+  }
 };
